@@ -1,0 +1,23 @@
+.addfolder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40%;
+}
+
+.addfoldercontainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar {
+  background-color: rgb(255, 255, 255);
+}
+
+.togglebutton {
+  margin-left:80%;
+}
+
+
+

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { PrimeReactProvider } from '@primereact/core';
 import Aura from '@primeuix/themes/aura';
 
-import App from './App.tsx'
+import ResponsiveDemo from './DashboardLayout.tsx';
 
 
 const primereact = {
@@ -13,12 +13,10 @@ const primereact = {
     license: 'PrimeUI-Commercial-Key...'
 };
 
-
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
       <PrimeReactProvider {...primereact}>
-    <App />
+    <ResponsiveDemo/>
       </PrimeReactProvider>
   </StrictMode>,
 )
