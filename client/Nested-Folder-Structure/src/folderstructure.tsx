@@ -7,14 +7,29 @@ import {
   type TreeRootMoveEvent,
 } from "@primereact/ui/tree";
 import * as React from "react";
-import { INITIAL } from "./treenodes";
 import { Folder } from "@primeicons/react";
 import { Sidebar } from "@primereact/ui/sidebar";
-import { Button } from "@primereact/ui/button";
+import "./App.css";
+import axios from "axios";
+import { INITIAL } from "./treenodes";
+
 
 export default function DragDropSingleDemo() {
   const [nodes, setNodes] = React.useState<TreeNodeData[]>(INITIAL);
-
+  React.useEffect(() => {
+    fetch_parent_folderdata();
+  }, []);
+  const fetch_parent_folderdata = async () => {
+    try {
+      const response = await axios.get("http://localhost:3000/childfolder");
+      if (response.data) {
+        setNodes(response.data);
+      }
+      console.log(response.data)
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <>
       <Sidebar.Layout>
@@ -29,7 +44,7 @@ export default function DragDropSingleDemo() {
                     droppable
                     onMove={(e: TreeRootMoveEvent) => setNodes(e.value)}
                     defaultExpandedKeys={{ "0": true, "1": true }}
-                    className="w-full md:w-120"
+                    className="w-full"
                   >
                     <Tree.Nodes>
                       {({ node }) => (
@@ -46,11 +61,15 @@ export default function DragDropSingleDemo() {
                             </Tree.Toggle>
                             <Folder />
                             <Tree.Label>{node.label}</Tree.Label>
-                            <Button size="small" severity="info" raised>
-                              Edit
-                            </Button>
-                            <Button>Add</Button>
-                            <Button>Delete</Button>
+                            <button className="sidepannel_btn">
+                              <img src="add.svg" height="18px" alt="Logo" />
+                            </button>
+                            <button className="sidepannel_btn">
+                              <img src="edit.svg" height="18px" alt="Logo" />
+                            </button>
+                            <button className="sidepannel_btn">
+                              <img src="delete.svg" height="18px" alt="Logo" />
+                            </button>
                           </Tree.Content>
                           <Tree.DropIndicator position="after" />
                         </Tree.Node>

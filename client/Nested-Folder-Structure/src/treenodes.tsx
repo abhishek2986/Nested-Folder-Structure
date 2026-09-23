@@ -12,6 +12,7 @@ export const INITIAL= [
             { key: '0-2', label: 'page.tsx' }
         ]
     },
+    
     {
         key: '1',
         label: 'components',

@@ -1,52 +1,72 @@
-'use client';
-import { ChevronDown } from '@primeicons/react/chevron-down';
-import { ChevronRight } from '@primeicons/react/chevron-right';
-import { Folder } from '@primeicons/react/folder';
-import { Plus } from '@primeicons/react/plus';
-import { Button } from '@primereact/ui/button';
-import { Tree, type TreeNodeData } from '@primereact/ui/tree';
-import * as React from 'react';
-import './App.css'
-export default function EmptyDemo() {
-    const [nodes, setNodes] = React.useState<TreeNodeData[]>([]);
+"use client";
+import { Times } from "@primeicons/react/times";
+import { Button } from "@primereact/ui/button";
+import { Dialog } from "@primereact/ui/dialog";
+import { InputText } from "@primereact/ui/inputtext";
+import axios from "axios";
+import { useState } from "react";
+export default function ModalDemo() {
+  const [title, setTitle] = useState("");
 
-    const addNode = () => {
-        const next: TreeNodeData = { key: `root-${nodes.length}`, label: `New Folder ${nodes.length + 1}` };
-
-        setNodes((prev) => [...prev, next]);
-    };
-
-    return (
-        <Tree.Root value={nodes} className="w-full md:w-120">
-            <Tree.Nodes>
-                {({ node }) => (
-                    <Tree.Node uKey={node.key}>
-                        <Tree.Content>
-                            <Tree.Toggle>
-                                <Tree.ToggleIndicator match="expanded">
-                                    <ChevronDown />
-                                </Tree.ToggleIndicator>
-                                <Tree.ToggleIndicator match="collapsed">
-                                    <ChevronRight />
-                                </Tree.ToggleIndicator>
-                            </Tree.Toggle>
-                            <Folder />
-                            <Tree.Label>{node.label}</Tree.Label>
-                        </Tree.Content>
-                    </Tree.Node>
-                )}
-            </Tree.Nodes>
-            <Tree.Empty>
-                <div className="flex flex-col items-center  items-center  rounded-lg w-32 h-32 justify-center gap-3 py-10 text-center">
-                    
-                    <div className='addfoldercontainer'>
-                        <Button className="addfolder" size="normal" onClick={addNode}>
-                        <Plus />
-                        New Folder
-                    </Button>
-                        </div>
-                </div>
-            </Tree.Empty>
-        </Tree.Root>
-    );
+  const handleInputdata = (e: any) => {
+    setTitle(e.target.value);
+  };
+  const handleAddfolder = () => {
+    console.log(title);
+    try {
+      axios.post("http://localhost:3000/parentfolder",{title:title});
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return (
+    <div className="addfoldercontainer">
+      <div className="flex justify-center">
+        <Dialog.Root modal dismissable>
+          <Dialog.Trigger as={Button}>Edit Profile</Dialog.Trigger>
+          <Dialog.Portal>
+            <Dialog.Backdrop />
+            <Dialog.Positioner>
+              <Dialog.Popup style={{ width: "25rem" }}>
+                <Dialog.Header>
+                  <Dialog.Title>Add Folder</Dialog.Title>
+                  <Dialog.HeaderActions>
+                    <Dialog.Close
+                      as={Button}
+                      iconOnly
+                      variant="text"
+                      rounded
+                      severity="secondary"
+                    >
+                      <Times />
+                    </Dialog.Close>
+                  </Dialog.HeaderActions>
+                </Dialog.Header>
+                <Dialog.Content>
+                  <div className="flex flex-col gap-6">
+                    <div className="flex flex-col gap-1">
+                      <InputText
+                        id="Addfolder"
+                        onChange={(e: any) => handleInputdata(e)}
+                        value={title}
+                      />
+                    </div>
+                    <br />
+                    <div className="flex justify-end gap-2">
+                      <Dialog.Close as={Button} severity="secondary">
+                        Cancel
+                      </Dialog.Close>
+                      <Dialog.Close as={Button} onClick={handleAddfolder}>
+                        Save
+                      </Dialog.Close>
+                    </div>
+                  </div>
+                </Dialog.Content>
+              </Dialog.Popup>
+            </Dialog.Positioner>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </div>
+    </div>
+  );
 }

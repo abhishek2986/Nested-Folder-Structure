@@ -1,14 +1,8 @@
-.addfolder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 40%;
-}
-
 .addfoldercontainer {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 40%;
 }
 
 .navbar {
@@ -19,5 +13,12 @@
   margin-left:80%;
 }
 
+*{
+  margin:0px;
+}
+
+.dt{
+  color:rgb(0, 9, 17)
+}
 
 
