@@ -21,6 +21,8 @@ export const INITIAL= [
             { key: '1-1', label: 'Footer.tsx' }
         ]
     },
-    { key: '2', label: 'package.json' },
-    { key: '3', label: 'README.md' }
-];
+    { key: '2', label: 'package.json' }, 
+    { key: '3', label: 'README.md' } 
+                                        
+]; 
+                            

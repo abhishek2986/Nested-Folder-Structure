@@ -14,7 +14,7 @@ export class ChildfolderService {
 
   findAll() {
      return this.childrepository.find({order:{
-    id: 'DESC',
+    id: 'asc',
     }, relations: { parentfolder: true },});
   }
 
