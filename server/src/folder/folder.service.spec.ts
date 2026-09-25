@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { ParentfolderService } from './parentfolder.service';
+import { FolderService } from './folder.service';
 
-describe('ParentfolderService', () => {
-  let service: ParentfolderService;
+describe('FolderService', () => {
+  let service: FolderService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [ParentfolderService],
+      providers: [FolderService],
     }).compile();
 
-    service = module.get<ParentfolderService>(ParentfolderService);
+    service = module.get<FolderService>(FolderService);
   });
 
   it('should be defined', () => {

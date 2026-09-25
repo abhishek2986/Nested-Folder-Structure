@@ -10,15 +10,13 @@
 }
 
 .togglebutton {
-  margin-left:80%;
+  margin-left: 80%;
 }
 
-*{
-  margin:0px;
+* {
+  margin: 0px;
 }
 
-.dt{
-  color:rgb(0, 9, 17)
+.dt {
+  color: rgb(0, 9, 17);
 }
-
-

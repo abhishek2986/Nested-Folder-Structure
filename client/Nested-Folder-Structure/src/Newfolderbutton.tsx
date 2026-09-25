@@ -5,7 +5,7 @@ import { Dialog } from "@primereact/ui/dialog";
 import { InputText } from "@primereact/ui/inputtext";
 import axios from "axios";
 import { useState } from "react";
-export default function ModalDemo() {
+export default function ModalDemo({ handleReload }: any) {
   const [title, setTitle] = useState("");
 
   const handleInputdata = (e: any) => {
@@ -14,16 +14,18 @@ export default function ModalDemo() {
   const handleAddfolder = () => {
     console.log(title);
     try {
-      axios.post("http://localhost:3000/parentfolder",{title:title});
+      axios.post("http://localhost:3000/folder", { title: title });
+      setTitle("");
     } catch (error) {
       console.log(error);
     }
+    handleReload();
   };
   return (
     <div className="addfoldercontainer">
       <div className="flex justify-center">
         <Dialog.Root modal dismissable>
-          <Dialog.Trigger as={Button}>Edit Profile</Dialog.Trigger>
+          <Dialog.Trigger as={Button}>Add Main Folder </Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Backdrop />
             <Dialog.Positioner>

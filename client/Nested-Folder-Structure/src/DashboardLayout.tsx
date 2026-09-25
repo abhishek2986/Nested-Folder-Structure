@@ -14,7 +14,10 @@ import ModalDemo from "./Newfolderbutton";
 export default function ResponsiveDemo() {
   const isMobile = useIsMobile(1024);
   const [theme, settheme] = useState(false);
-
+  const [reload, setReload] = useState(false);
+  const handleReload = () => {
+    setReload(!reload);
+  };
   useEffect(() => {
     document.documentElement.classList.toggle("my-app-dark", theme);
   }, [theme]);
@@ -54,7 +57,7 @@ export default function ResponsiveDemo() {
                     <Sidebar.GroupLabel>FOLDERS</Sidebar.GroupLabel>
                     <Sidebar.GroupContent>
                       <Sidebar.Menu>
-                        <DragDropSingleDemo />
+                        <DragDropSingleDemo reload={reload} />
                       </Sidebar.Menu>
                     </Sidebar.GroupContent>
                   </Sidebar.Group>
@@ -63,7 +66,7 @@ export default function ResponsiveDemo() {
                 <Sidebar.Footer>
                   <Sidebar.Menu>
                     <Sidebar.MenuItem>
-                      <ModalDemo />
+                      <ModalDemo handleReload={handleReload} />
                     </Sidebar.MenuItem>
                   </Sidebar.Menu>
                 </Sidebar.Footer>

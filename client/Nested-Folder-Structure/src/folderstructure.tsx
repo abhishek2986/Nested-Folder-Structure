@@ -11,65 +11,85 @@ import { Folder } from "@primeicons/react";
 import { Sidebar } from "@primereact/ui/sidebar";
 import "./App.css";
 import axios from "axios";
-import { INITIAL } from "./treenodes";
+// import { INITIAL } from "./treenodes";
 
-export default function DragDropSingleDemo() {
-  const [nodes, setNodes] = React.useState<TreeNodeData[]>(INITIAL);
-  const[parentdata,setParentdata]=React.useState([]);
-  React.useEffect(() => {
-    fetch_child_folderdata();
-    fetch_parent_folderdata();
-  }, []);
-  const fetch_child_folderdata = async () => {
-    try {
-      const response = await axios.get("http://localhost:3000/childfolder");
-      if (response.data) {
-        setNodes(response.data);
-      }
-      // console.log(response.data)
-    } catch (error) {
-      console.log(error);
-    }
-  };
+export default function DragDropSingleDemo({ reload }: any) {
+  const [nodes, setNodes] = React.useState<TreeNodeData[]>([]);
 
-  const fetch_parent_folderdata = async () => {
-    try {
-      const response = await axios.get("http://localhost:3000/parentfolder");
-      if (response.data) {
-        setParentdata(response.data);
-      }
-      // console.log(response.data)
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const map: any[] = [];
-  const tree = [];
-  function fetchdata(nodes: any) {
-    parentdata.forEach((element: any) => {
-      map[element.id] = {
-        key: element.id,
-        label: element.title,
+  const createtree = (data: any[]) => {
+    const map: any = {};
+    const tree = [];
+    for (let i = 0; i < data.length; i++) {
+      const item = data[i];
+      map[item.id] = {
+        key: item.id,
+        label: item.title,
         children: [],
       };
-    });
-    
- 
+    }
 
+    for (let i = 0; i < data.length; i++) {
+      const item = data[i];
+      if (item.parentId === null) {
+        tree.push(map[item.id]);
+      } else {
+        map[item.parentId].children.push(map[item.id]);
+      }
+    }
+    return tree;
+  };
+  const fetchdata = async () => {
+    try {
+      const response = await axios.get("http://localhost:3000/folder");
+      if (response.data) {
+        const treedata = createtree(response.data);
+        setNodes(treedata);
+      }
+      // console.log(response.data)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  React.useEffect(() => {
+    const fetchdata = async () => {
+      try {
+        const response = await axios.get("http://localhost:3000/folder");
+        if (response.data) {
+          const treedata = createtree(response.data);
+          setNodes(treedata);
+        }
+        // console.log(response.data)
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchdata();
+  }, [reload]);
 
+  const handledelete = async (id: number) => {
+    try {
+      await axios.delete(`http://localhost:3000/folder/${id}`);
+    } catch (error) {
+      console.log(error);
+    }
+    fetchdata();
+  };
 
-    nodes.forEach((element:any)=>{
-      {
-if(element.parentfolder?.id==null){
-  tree.push(map[element.id]);
-}
-}
- })
-    console.log(map);
-  }
- 
-  fetchdata(nodes);
+  const handlesubfolderadding = async (parentId: any) => {
+    const folderTitle = prompt("Enter subfolder name");
+
+    if (!folderTitle || folderTitle.trim() === "") return;
+    try {
+      await axios.post("http://localhost:3000/folder", {
+        title: folderTitle.trim(),
+        parentId: parentId ? Number(parentId) : null,
+      });
+      fetchdata();
+    } catch (error) {
+      console.log("Error adding folder:", error);
+    }
+  };
+
   return (
     <>
       <Sidebar.Layout>
@@ -101,13 +121,21 @@ if(element.parentfolder?.id==null){
                             </Tree.Toggle>
                             <Folder />
                             <Tree.Label>{node.label}</Tree.Label>
-                            <button className="sidepannel_btn">
+                            <button
+                              className="sidepannel_btn"
+                              onClick={() =>
+                                handlesubfolderadding(Number(node.key))
+                              }
+                            >
                               <img src="add.svg" height="18px" alt="Logo" />
                             </button>
                             <button className="sidepannel_btn">
                               <img src="edit.svg" height="18px" alt="Logo" />
                             </button>
-                            <button className="sidepannel_btn">
+                            <button
+                              className="sidepannel_btn"
+                              onClick={() => handledelete(Number(node.key))}
+                            >
                               <img src="delete.svg" height="18px" alt="Logo" />
                             </button>
                           </Tree.Content>
