@@ -20,3 +20,13 @@
 .dt {
   color: rgb(0, 9, 17);
 }
+
+.conf_del_btn_space {
+  display: flex;
+  gap: 10px;
+}
+
+.add_mainfolder_btn_space {
+  display: flex;
+  gap: 10px;
+}

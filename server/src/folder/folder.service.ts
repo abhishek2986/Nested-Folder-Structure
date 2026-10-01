@@ -23,7 +23,7 @@ export class FolderService {
   }
 
   update(id: number, updateFolderDto: UpdateFolderDto) {
-    return `This action updates a #${id} folder`;
+    return this.folderrepository.update(id, updateFolderDto);
   }
 
   remove(id: number) {

@@ -12,10 +12,12 @@ import { Sidebar } from "@primereact/ui/sidebar";
 import "./App.css";
 import axios from "axios";
 // import { INITIAL } from "./treenodes";
-
+import { Button } from "@primereact/ui/button";
+import { Dialog } from "@primereact/ui/dialog";
+import { InputText } from "@primereact/ui/inputtext";
 export default function DragDropSingleDemo({ reload }: any) {
   const [nodes, setNodes] = React.useState<TreeNodeData[]>([]);
-
+  const [editinput, setEditInput] = React.useState("");
   const createtree = (data: any[]) => {
     const map: any = {};
     const tree = [];
@@ -90,6 +92,23 @@ export default function DragDropSingleDemo({ reload }: any) {
     }
   };
 
+  const addmainfoldercancel = () => {};
+
+  const handle_edit = async (parentId: number) => {
+    try {
+      await axios.patch(`http://localhost:3000/folder/${parentId}`, {
+        title: editinput.trim(),
+      });
+      fetchdata();
+    } catch (error) {
+      console.log("Error adding folder:", error);
+    }
+  };
+
+  const handle_edit_input = (e: any) => {
+    setEditInput(e.target.value);
+  };
+
   return (
     <>
       <Sidebar.Layout>
@@ -129,15 +148,121 @@ export default function DragDropSingleDemo({ reload }: any) {
                             >
                               <img src="add.svg" height="18px" alt="Logo" />
                             </button>
-                            <button className="sidepannel_btn">
-                              <img src="edit.svg" height="18px" alt="Logo" />
-                            </button>
-                            <button
-                              className="sidepannel_btn"
-                              onClick={() => handledelete(Number(node.key))}
-                            >
-                              <img src="delete.svg" height="18px" alt="Logo" />
-                            </button>
+                            <div className="flex justify-center">
+                              <Dialog.Root>
+                                <Dialog.Trigger>
+                                  <img
+                                    src="edit.svg"
+                                    height="18px"
+                                    alt="Logo"
+                                  />
+                                </Dialog.Trigger>
+                                <Dialog.Portal>
+                                  <Dialog.Backdrop />
+                                  <Dialog.Positioner>
+                                    <Dialog.Popup style={{ width: "24rem" }}>
+                                      <Dialog.Header>
+                                        <Dialog.Title>
+                                          Edit SubFolder
+                                        </Dialog.Title>
+                                        <Dialog.HeaderActions>
+                                          <Dialog.Close
+                                            as={Button}
+                                            rounded
+                                            variant="text"
+                                            iconOnly
+                                          ></Dialog.Close>
+                                        </Dialog.HeaderActions>
+                                      </Dialog.Header>
+                                      <Dialog.Content>
+                                        <div className="flex flex-col gap-4">
+                                          <div className="flex flex-col gap-1.5">
+                                            <InputText
+                                              id="name"
+                                              defaultValue={node.label}
+                                              data-autofocus
+                                              onChange={(e) =>
+                                                handle_edit_input(e)
+                                              }
+                                            />
+                                          </div>
+                                        </div>
+                                      </Dialog.Content>
+                                      <Dialog.Footer>
+                                        <Dialog.Close
+                                          as={Button}
+                                          severity="secondary"
+                                          variant="outlined"
+                                        >
+                                          Cancel
+                                        </Dialog.Close>
+                                        <Dialog.Close
+                                          as={Button}
+                                          pt-root-onClick={() =>
+                                            handle_edit(Number(node.key))
+                                          }
+                                        >
+                                          Save
+                                        </Dialog.Close>
+                                      </Dialog.Footer>
+                                    </Dialog.Popup>
+                                  </Dialog.Positioner>
+                                </Dialog.Portal>
+                              </Dialog.Root>
+                            </div>
+                            <div className="flex justify-center">
+                              <Dialog.Root>
+                                <Dialog.Trigger>
+                                  <img
+                                    src="delete.svg"
+                                    height="18px"
+                                    alt="Logo"
+                                  />
+                                </Dialog.Trigger>
+                                <Dialog.Portal>
+                                  <Dialog.Backdrop />
+                                  <Dialog.Positioner>
+                                    <Dialog.Popup style={{ width: "26rem" }}>
+                                      <Dialog.Header>
+                                        <Dialog.Title>
+                                          Delete your Folder ?
+                                        </Dialog.Title>
+                                      </Dialog.Header>
+                                      <Dialog.Content>
+                                        <div className="flex flex-col gap-4">
+                                          <p className="text-surface-500 dark:text-surface-400 text-sm mt-0 mb-0">
+                                            This action cannot be undone. All of
+                                            your subfolders will be permanently
+                                            removed.
+                                          </p>
+                                          <br />
+                                          <div className="flex justify-end gap-2 conf_del_btn_space">
+                                            <Dialog.Close
+                                              as={Button}
+                                              severity="secondary"
+                                              onClick={() =>
+                                                addmainfoldercancel()
+                                              }
+                                            >
+                                              Cancel
+                                            </Dialog.Close>
+                                            <Dialog.Close
+                                              as={Button}
+                                              severity="danger"
+                                              onClick={() =>
+                                                handledelete(Number(node.key))
+                                              }
+                                            >
+                                              Delete
+                                            </Dialog.Close>
+                                          </div>
+                                        </div>
+                                      </Dialog.Content>
+                                    </Dialog.Popup>
+                                  </Dialog.Positioner>
+                                </Dialog.Portal>
+                              </Dialog.Root>
+                            </div>
                           </Tree.Content>
                           <Tree.DropIndicator position="after" />
                         </Tree.Node>

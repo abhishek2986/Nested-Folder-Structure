@@ -13,6 +13,9 @@ export default function ModalDemo({ handleReload }: any) {
   };
   const handleAddfolder = () => {
     console.log(title);
+    if (title.trim() === "") {
+      return;
+    }
     try {
       axios.post("http://localhost:3000/folder", { title: title });
       setTitle("");
@@ -54,7 +57,7 @@ export default function ModalDemo({ handleReload }: any) {
                       />
                     </div>
                     <br />
-                    <div className="flex justify-end gap-2">
+                    <div className="flex justify-end gap-2 add_mainfolder_btn_space">
                       <Dialog.Close as={Button} severity="secondary">
                         Cancel
                       </Dialog.Close>
