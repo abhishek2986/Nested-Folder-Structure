@@ -3,6 +3,8 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { FolderModule } from './folder/folder.module';
 import { Folder } from './folder/entities/folder.entity';
+import { UserModule } from './user/user.module';
+import { User } from './user/entities/user.entity';
 
 @Module({
   imports: [
@@ -11,12 +13,13 @@ import { Folder } from './folder/entities/folder.entity';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'Ab298605',
+      password: 'Ap298605@05',
       database: 'FolderManagement',
-      entities: [Folder],
+      entities: [Folder,User],
       synchronize: true,
     }),
     FolderModule,
+    UserModule,
   ],
   controllers: [],
   providers: [AppService],

@@ -18,6 +18,7 @@ import { InputText } from "@primereact/ui/inputtext";
 export default function DragDropSingleDemo({ reload }: any) {
   const [nodes, setNodes] = React.useState<TreeNodeData[]>([]);
   const [editinput, setEditInput] = React.useState("");
+  const [addsubfolderinput, setSubfolderInput] = React.useState("");
   const createtree = (data: any[]) => {
     const map: any = {};
     const tree = [];
@@ -78,21 +79,18 @@ export default function DragDropSingleDemo({ reload }: any) {
   };
 
   const handlesubfolderadding = async (parentId: any) => {
-    const folderTitle = prompt("Enter subfolder name");
-
-    if (!folderTitle || folderTitle.trim() === "") return;
+    if (addsubfolderinput.trim() === "") return;
     try {
       await axios.post("http://localhost:3000/folder", {
-        title: folderTitle.trim(),
+        title: addsubfolderinput.trim(),
         parentId: parentId ? Number(parentId) : null,
       });
+      setSubfolderInput("");
       fetchdata();
     } catch (error) {
       console.log("Error adding folder:", error);
     }
   };
-
-  const addmainfoldercancel = () => {};
 
   const handle_edit = async (parentId: number) => {
     try {
@@ -107,6 +105,10 @@ export default function DragDropSingleDemo({ reload }: any) {
 
   const handle_edit_input = (e: any) => {
     setEditInput(e.target.value);
+  };
+
+  const handle_add_input = (e: any) => {
+    setSubfolderInput(e.target.value);
   };
 
   return (
@@ -140,14 +142,65 @@ export default function DragDropSingleDemo({ reload }: any) {
                             </Tree.Toggle>
                             <Folder />
                             <Tree.Label>{node.label}</Tree.Label>
-                            <button
-                              className="sidepannel_btn"
-                              onClick={() =>
-                                handlesubfolderadding(Number(node.key))
-                              }
-                            >
-                              <img src="add.svg" height="18px" alt="Logo" />
-                            </button>
+                            <div className="flex justify-center">
+                              <Dialog.Root>
+                                <Dialog.Trigger>
+                                  <img src="add.svg" height="18px" alt="Logo" />
+                                </Dialog.Trigger>
+                                <Dialog.Portal>
+                                  <Dialog.Backdrop />
+                                  <Dialog.Positioner>
+                                    <Dialog.Popup style={{ width: "24rem" }}>
+                                      <Dialog.Header>
+                                        <Dialog.Title>
+                                          Add SubFolder
+                                        </Dialog.Title>
+                                        <Dialog.HeaderActions>
+                                          <Dialog.Close
+                                            as={Button}
+                                            rounded
+                                            variant="text"
+                                            iconOnly
+                                          ></Dialog.Close>
+                                        </Dialog.HeaderActions>
+                                      </Dialog.Header>
+                                      <Dialog.Content>
+                                        <div className="flex flex-col gap-4">
+                                          <div className="flex flex-col gap-1.5">
+                                            <InputText
+                                              id="name"
+                                              data-autofocus
+                                              onChange={(e) =>
+                                                handle_add_input(e)
+                                              }
+                                            />
+                                          </div>
+                                        </div>
+                                      </Dialog.Content>
+                                      <Dialog.Footer>
+                                        <Dialog.Close
+                                          as={Button}
+                                          severity="secondary"
+                                          variant="outlined"
+                                        >
+                                          Cancel
+                                        </Dialog.Close>
+                                        <Dialog.Close
+                                          as={Button}
+                                          pt-root-onClick={() =>
+                                            handlesubfolderadding(
+                                              Number(node.key),
+                                            )
+                                          }
+                                        >
+                                          Save
+                                        </Dialog.Close>
+                                      </Dialog.Footer>
+                                    </Dialog.Popup>
+                                  </Dialog.Positioner>
+                                </Dialog.Portal>
+                              </Dialog.Root>
+                            </div>
                             <div className="flex justify-center">
                               <Dialog.Root>
                                 <Dialog.Trigger>

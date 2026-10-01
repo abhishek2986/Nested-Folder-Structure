@@ -2,8 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PrimeReactProvider } from '@primereact/core';
 import Aura from '@primeuix/themes/aura';
-import ResponsiveDemo from './DashboardLayout.tsx';
 import { definePreset } from '@primeuix/themes';
+// import { Routing } from './routing.tsx';
+import { Routing } from './routing.tsx';
 
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -32,7 +33,8 @@ const primereact = {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
       <PrimeReactProvider {...primereact}>
-    <ResponsiveDemo/>
+    {/* <ResponsiveDemo/> */}
+    <Routing/>
       </PrimeReactProvider>
   </StrictMode>,
 )

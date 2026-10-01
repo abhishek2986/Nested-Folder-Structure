@@ -24,6 +24,12 @@ export default function ModalDemo({ handleReload }: any) {
     }
     handleReload();
   };
+
+
+  const addmainfoldercancel=()=>{
+          setTitle("");
+
+  }
   return (
     <div className="addfoldercontainer">
       <div className="flex justify-center">
@@ -58,7 +64,7 @@ export default function ModalDemo({ handleReload }: any) {
                     </div>
                     <br />
                     <div className="flex justify-end gap-2 add_mainfolder_btn_space">
-                      <Dialog.Close as={Button} severity="secondary">
+                      <Dialog.Close as={Button} severity="secondary" onClick={addmainfoldercancel}>
                         Cancel
                       </Dialog.Close>
                       <Dialog.Close as={Button} onClick={handleAddfolder}>
