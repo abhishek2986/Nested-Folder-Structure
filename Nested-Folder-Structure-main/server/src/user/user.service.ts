@@ -12,7 +12,7 @@ export class UserService {
   create(createUserDto: CreateUserDto) {
       return this.userRepository.save({
       ...createUserDto,
-      role: Constants.Roles.Normal_Role,
+      // role: Constants.Roles.Normal_Role,
   }
    )
     }

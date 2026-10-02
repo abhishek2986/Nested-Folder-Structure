@@ -31,10 +31,9 @@ const primereact = {
   }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+ 
       <PrimeReactProvider {...primereact}>
     {/* <ResponsiveDemo/> */}
     <Routing/>
       </PrimeReactProvider>
-  </StrictMode>,
 )

@@ -5,6 +5,8 @@ import { FolderModule } from './folder/folder.module';
 import { Folder } from './folder/entities/folder.entity';
 import { UserModule } from './user/user.module';
 import { User } from './user/entities/user.entity';
+import { RoleModule } from './role/role.module';
+import { Role } from './role/entities/role.entity';
 
 @Module({
   imports: [
@@ -15,11 +17,12 @@ import { User } from './user/entities/user.entity';
       username: 'postgres',
       password: 'Ap298605@05',
       database: 'FolderManagement',
-      entities: [Folder,User],
+      entities: [Folder,User,Role],
       synchronize: true,
     }),
     FolderModule,
     UserModule,
+    RoleModule,
   ],
   controllers: [],
   providers: [AppService],
