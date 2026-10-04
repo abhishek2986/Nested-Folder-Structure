@@ -10,7 +10,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 export const Userpage = () => {
-  const [Roledata, setRolesdata] = useState<any>();
+  const [Roledata, setRolesdata] = useState<any>([]);
   const [Roles, setRoles] = React.useState<string>("");
   const [adduser, setUser] = useState({
     firstname: "",
@@ -18,23 +18,40 @@ export const Userpage = () => {
     email: "",
     password: "",
   });
+  const [edituser, setEdituser] = useState<any>(null);
   const [userdata, setUserdata] = useState<any>([]);
   const handledropbtn = () => {
     setRoles("");
   };
 
-  const handleaddusers = () => {
+  const handleaddusers = async () => {
     try {
-      axios.post("http://localhost:3000/user/signup", {
+      await axios.post("http://localhost:3000/user/signup", {
         ...adduser,
         roleid: Roles,
       });
       setUser({ firstname: "", lastname: "", email: "", password: "" });
       setRoles("");
+      handleusersdata();
     } catch (error) {
       console.log(error);
     }
   };
+
+  const handleeditusers = async () => {
+    try {
+      await axios.patch(`http://localhost:3000/user/${edituser.id}`, {
+        ...edituser,
+        roleid: Roles,
+      });
+      setEdituser(null);
+      setRoles("");
+      handleusersdata();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const handlerolesdata = async () => {
     try {
       const response = await axios.get("http://localhost:3000/role");
@@ -57,12 +74,38 @@ export const Userpage = () => {
 
   const handleusersdata = async () => {
     try {
-      const response = await axios.get("http://localhost:3000/user/signup");
-      setUserdata(response.data);
+      const response = await axios.get("http://localhost:3000/user");
+      setUserdata(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.log(error);
     }
   };
+
+  const getRolename = (roleid: number) => {
+    const role = Roledata.find((curr: any) => curr.value === roleid);
+    return role ? role.label : roleid;
+  };
+
+  const handleDeletebtn = async (id: number) => {
+    try {
+      await axios.delete(`http://localhost:3000/user/${id}`);
+      await handleusersdata();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleEditbtn = (user: any) => {
+    setEdituser(user);
+    setRoles(user.roleid);
+  };
+
+  const handle_editInputchange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setEdituser((prev: any) => ({ ...prev, [id]: value }));
+    console.log(edituser);
+  };
+
   useEffect(() => {
     handlerolesdata();
     handleusersdata();
@@ -167,33 +210,160 @@ export const Userpage = () => {
           </Dialog.Portal>
         </Dialog.Root>
       </div>
+      <br />
+      <br />
+      <br />
+      <br />
       <div>
-        {userdata.forEach
-          ((curr: any) => {
-          <ul>
-            <li>
-              <table>
-                <thead>
-                  <th>FirstName</th>
-                  <th>LastName</th>
-                  <th>Email</th>
-                  <th>Password</th>
-                  <th>RoleId</th>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{curr.id}</td>
-                    <td>{curr.firstname}</td>
-                    <td>{curr.lastname}</td>
-                    <td>{curr.email}</td>
-                    <td>{curr.password}</td>
-                    <td>{curr.roleid}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </li>
-          </ul>;
-        })}
+        <ul>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              background: "#fff",
+            }}
+          >
+            <thead>
+              <tr>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {userdata.map((curr: any) => (
+                <tr key={curr.id}>
+                  <td>{curr.firstname}</td>
+                  <td>{curr.lastname}</td>
+                  <td>{curr.email}</td>
+                  <td>{curr.password}</td>
+                  <td>{getRolename(curr.roleid)}</td>
+                  <td>
+                    <span className="flex justify-center gap-2 btn_space">
+                      <Dialog.Root>
+                        <Dialog.Trigger onClick={() => handleEditbtn(curr)}>
+                          Edit Users
+                        </Dialog.Trigger>
+                        <Dialog.Portal>
+                          <Dialog.Backdrop />
+                          <Dialog.Positioner>
+                            <Dialog.Popup style={{ width: "24rem" }}>
+                              <Dialog.Header>
+                                <Dialog.Title>Add Users</Dialog.Title>
+                              </Dialog.Header>
+                              <Dialog.Content>
+                                <div className="flex flex-col gap-4">
+                                  <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="firstname">
+                                      Enter the First Name
+                                    </Label>
+                                    <InputText
+                                      style={{ width: 300 }}
+                                      id="firstname"
+                                      data-autofocus
+                                      pt-root-onChange={handle_editInputchange}
+                                      defaultValue={curr.firstname}
+                                    />
+                                  </div>
+                                  <br />
+                                  <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="lastname">
+                                      Enter the Last Name
+                                    </Label>
+                                    <InputText
+                                      style={{ width: 300 }}
+                                      id="lastname"
+                                      data-autofocus
+                                      pt-root-onChange={handle_editInputchange}
+                                      defaultValue={curr.lastname}
+                                    />
+                                  </div>
+                                  <br />
+                                  <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="email">
+                                      Enter the Email
+                                    </Label>
+                                    <InputText
+                                      style={{ width: 300 }}
+                                      id="email"
+                                      pt-root-onChange={handle_editInputchange}
+                                      defaultValue={curr.email}
+                                    />
+                                  </div>
+                                  <br />
+                                  <div className="flex flex-col gap-1.5">
+                                    <Label htmlFor="password">
+                                      Enter the Password
+                                    </Label>
+                                    <InputText
+                                      style={{ width: 300 }}
+                                      id="password"
+                                      pt-root-onChange={handle_editInputchange}
+                                      defaultValue={curr.password}
+                                    />
+                                  </div>
+                                  <br />
+                                  <div className="flex justify-center">
+                                    <Select.Root
+                                      value={Roles}
+                                      onValueChange={(
+                                        e: SelectValueChangeEvent,
+                                      ) => setRoles(e.value as string)}
+                                      options={Roledata}
+                                      optionLabel="label"
+                                      optionValue="value"
+                                      className="w-full md:w-56"
+                                    >
+                                      <Select.Trigger>
+                                        <Select.Value placeholder="Select a Role" />
+                                        <Select.Indicator>
+                                          <ChevronDown />
+                                        </Select.Indicator>
+                                      </Select.Trigger>
+                                      <Select.Portal>
+                                        <Select.Positioner>
+                                          <Select.Popup>
+                                            <Select.List />
+                                          </Select.Popup>
+                                        </Select.Positioner>
+                                      </Select.Portal>
+                                    </Select.Root>
+                                  </div>
+                                </div>
+                              </Dialog.Content>
+                              <Dialog.Footer>
+                                <Dialog.Close
+                                  as={Button}
+                                  severity="secondary"
+                                  variant="outlined"
+                                  pt-root-onClick={handledropbtn}
+                                >
+                                  Cancel
+                                </Dialog.Close>
+                                <Dialog.Close
+                                  as={Button}
+                                  onClick={handleeditusers}
+                                >
+                                  Save
+                                </Dialog.Close>
+                              </Dialog.Footer>
+                            </Dialog.Popup>
+                          </Dialog.Positioner>
+                        </Dialog.Portal>
+                      </Dialog.Root>
+                      <button onClick={() => handleDeletebtn(curr.id)}>
+                        Delete
+                      </button>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ul>
       </div>
     </>
   );

@@ -1,31 +1,33 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
-import './App.css'
-export const Navbar=()=>{
-return (
+import "./App.css";
+export const Navbar = () => {
+  return (
     <>
-    <div className="navbarcontainer">
-    <section id="navbar" className="navbar">
+      <div className="navbarcontainer">
+        <section id="navbar" className="navbar">
+          <NavLink
+            className={({ isActive }) => (isActive ? "active" : "noactive")}
+            to="/"
+          >
+            FolderPage
+          </NavLink>
 
-<Link
-  to="/"
+          <NavLink
+            className={({ isActive }) => (isActive ? "active" : "noactive")}
+            to="/user"
+          >
+            UserPage
+          </NavLink>
 
->
-FolderPage</Link>
-
-<Link
-  to="/user"
-
->
-UserPage</Link>
-
-<Link
-  to="/roles"
-
->
-RolePage</Link>
-    </section>
-    </div>
+          <NavLink
+            className={({ isActive }) => (isActive ? "active" : "noactive")}
+            to="/roles"
+          >
+            RolePage
+          </NavLink>
+        </section>
+      </div>
     </>
-)
-}
+  );
+};

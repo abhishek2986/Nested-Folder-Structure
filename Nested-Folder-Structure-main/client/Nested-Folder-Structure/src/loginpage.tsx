@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import './App.css';
+import "./App.css";
 export const Login = () => {
   const [data, setData] = useState({ email: "", password: "" });
   const navigate = useNavigate();
@@ -19,8 +19,7 @@ export const Login = () => {
       console.log(response.data.token);
       setData({ email: "", password: "" });
       if (response.data.token) {
-        navigate("/dashboard");                                                     
-        navigate("/dashboard");                                                      
+        navigate("/dashboard");
       }
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -38,12 +37,12 @@ export const Login = () => {
   };
   return (
     <div className="login-container">
-      <br/>
-      <br/>
-    <br/>
-    <br/>
+      <br />
+      <br />
+      <br />
+      <br />
       <h1>Login Page</h1>
-        <br/>
+      <br />
       <form onSubmit={handlelogin}>
         <label htmlFor="email">Enter the Email : </label>
         <input
@@ -64,9 +63,11 @@ export const Login = () => {
           value={data.password}
           required
         />
- 
+
         <br />
-        <button type="submit" className="login-submit">Login</button>
+        <button type="submit" className="login-submit">
+          Login
+        </button>
       </form>
       <br />
       <NavLink id="signuplink" to="/signup">

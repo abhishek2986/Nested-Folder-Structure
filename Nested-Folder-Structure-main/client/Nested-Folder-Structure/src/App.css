@@ -5,7 +5,6 @@
   margin-bottom: 40%;
 }
 
-
 .togglebutton {
   margin-left: 80%;
 }
@@ -15,9 +14,8 @@
 }
 
 .dt {
-color: rgb(8, 8, 14);
-text-shadow: white 0px 0px 10px;
-  
+  color: rgb(8, 8, 14);
+  text-shadow: white 0px 0px 10px;
 }
 
 .conf_del_btn_space {
@@ -30,88 +28,111 @@ text-shadow: white 0px 0px 10px;
   gap: 10px;
 }
 
-
-.login-container{
-height: 100vh;
-  background: #f5f2e9;
-  justify-content: center;
-  align-items: center;
-}
-
-form{
-  display:flex;
-  flex-direction:column;
-  width:20%;
-  margin:0 auto;
-  gap:10px
-}
-
-h1{
-  text-align:center;
-  color:blue;
-}
-
-#signuplink{
-  display:flex;
-  flex-direction:column;
-  text-align:center;
-  color:blue;
-  text-decoration:none;
-}
-
-
-
-input{
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.signup_submit{
-padding: 8px;
-}
-
-.login-submit{
-  padding:8px;
-}
-
-.signup-container{
+.login-container {
   height: 100vh;
   background: #f5f2e9;
   justify-content: center;
   align-items: center;
 }
-#navbar{
-    display: flex;
-    flex-direction: row;
- margin-top: 0px ;
- gap: 50px;
- text-align: center;
- justify-content: right;
- margin-right: 300px ;
-text-decoration: none;
-height: 50px;
-align-items: center;
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+  margin: 0 auto;
+  gap: 10px;
 }
 
-
-.navbarcontainer{
-    margin: 0%;
-    background-color: antiquewhite;
-    margin-top: 0px;
+h1 {
+  text-align: center;
+  color: blue;
 }
 
-.noactive{
-   color: black;
-   text-decoration: none;
-}
-*{
-    margin: 0px;
+#signuplink {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  color: blue;
+  text-decoration: none;
 }
 
-.add_users_btn{
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.signup_submit {
+  padding: 8px;
+}
+
+.login-submit {
+  padding: 8px;
+}
+
+.signup-container {
+  height: 100vh;
+  background: #f5f2e9;
+  justify-content: center;
+  align-items: center;
+}
+#navbar {
+  display: flex;
+  flex-direction: row;
+  margin-top: 0px;
+  gap: 50px;
+  text-align: center;
+  justify-content: right;
+  margin-right: 300px;
+  text-decoration: none;
+  height: 50px;
+  align-items: center;
+}
+
+.navbarcontainer {
+  margin: 0%;
+  background-color: antiquewhite;
+  margin-top: 0px;
+}
+
+.noactive {
+  color: black;
+  text-decoration: none;
+}
+* {
+  margin: 0px;
+}
+
+.add_users_btn {
   margin-top: 3%;
   margin-left: 90%;
   width: 120px;
   height: 50px;
+}
+
+tr {
+  background: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px;
+}
+
+.btn_space {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.active {
+  color: blue;
+  text-decoration: none;
+}
+
+.noactive {
+  color: black;
+  text-decoration: none;
 }

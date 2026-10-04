@@ -7,6 +7,12 @@ import { UserModule } from './user/user.module';
 import { User } from './user/entities/user.entity';
 import { RoleModule } from './role/role.module';
 import { Role } from './role/entities/role.entity';
+import { PageModule } from './page/page.module';
+import { PermissionModule } from './permission/permission.module';
+import { RolePagePermissionModule } from './role-page-permission/role-page-permission.module';
+import { Page } from './page/entities/page.entity';
+import { Permission } from './permission/entities/permission.entity';
+import { RolePagePermission } from './role-page-permission/entities/role-page-permission.entity';
 
 @Module({
   imports: [
@@ -15,14 +21,17 @@ import { Role } from './role/entities/role.entity';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'Ap298605@05',
+      password: 'Ab298605',
       database: 'FolderManagement',
-      entities: [Folder,User,Role],
+      entities: [Folder, User, Role, Page, Permission, RolePagePermission],
       synchronize: true,
     }),
     FolderModule,
     UserModule,
     RoleModule,
+    PageModule,
+    PermissionModule,
+    RolePagePermissionModule,
   ],
   controllers: [],
   providers: [AppService],
