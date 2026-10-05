@@ -15,7 +15,7 @@ export class FolderService {
   }
 
   findAll() {
-    return this.folderrepository.find();
+    return this.folderrepository.find({order: { id: 'ASC' }});
   }
 
   findOne(id: number) {
