@@ -3,7 +3,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Dashboard from "./dashboard";
 import Userpage from "./Userpage";
-import Rolepage from "./Rolepage";
+import { RolePagePermission } from "./Rolepage";
 import ResponsiveDemo from "./DashboardLayout";
 
 const routes =createBrowserRouter([
@@ -20,7 +20,7 @@ element:<ResponsiveDemo/>
     },
     {
         path:"/roles",
-        element: <Rolepage/>
+        element: <RolePagePermission/>
     },                                                                                                                                                                                                                                                                                                                                                 
         ]
     },

@@ -11,7 +11,7 @@ export class RoleService {
       @InjectRepository(Role) private rolerepository: Repository<Role>,
     ) {}
   create(createRoleDto: CreateRoleDto) {
-    return 'This action adds a new role';
+    return this.rolerepository.save(createRoleDto);
   }
 
   findAll() {
@@ -27,6 +27,6 @@ export class RoleService {
   }
 
   remove(id: number) {
-    return `This action removes a #${id} role`;
+    return this.rolerepository.delete(+id);
   }
 }

@@ -24,7 +24,7 @@ export const Navbar = () => {
             className={({ isActive }) => (isActive ? "active" : "noactive")}
             to="/roles"
           >
-            RolePage
+            RolePagePermission
           </NavLink>
         </section>
       </div>

@@ -89,7 +89,7 @@ export const Userpage = () => {
   const handleDeletebtn = async (id: number) => {
     try {
       await axios.delete(`http://localhost:3000/user/${id}`);
-      await handleusersdata();
+    handleusersdata();
     } catch (error) {
       console.log(error);
     }
@@ -244,7 +244,7 @@ export const Userpage = () => {
                   <td>
                     <span className="flex justify-center gap-2 btn_space">
                       <Dialog.Root>
-                        <Dialog.Trigger onClick={() => handleEditbtn(curr)}>
+                        <Dialog.Trigger className="btn"  onClick={() => handleEditbtn(curr)}>
                           Edit Users
                         </Dialog.Trigger>
                         <Dialog.Portal>
@@ -354,7 +354,7 @@ export const Userpage = () => {
                           </Dialog.Positioner>
                         </Dialog.Portal>
                       </Dialog.Root>
-                      <button onClick={() => handleDeletebtn(curr.id)}>
+                      <button className="btn" onClick={() => handleDeletebtn(curr.id)}>
                         Delete
                       </button>
                     </span>

@@ -293,9 +293,6 @@ export default function DragDropSingleDemo({ reload }: any) {
                                             <Dialog.Close
                                               as={Button}
                                               severity="secondary"
-                                              onClick={() =>
-                                                addmainfoldercancel()
-                                              }
                                             >
                                               Cancel
                                             </Dialog.Close>

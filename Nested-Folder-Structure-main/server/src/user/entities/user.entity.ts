@@ -27,7 +27,7 @@ export class User {
   @Column({ name: 'roleid' })
   roleid: number;
 
-  @ManyToOne(() => Role, (r) => r.users)
+  @ManyToOne(() => Role, (r) => r.users,{ onDelete: 'CASCADE' })
   @JoinColumn({ name: 'roleid' })
   role: Role;
 }
