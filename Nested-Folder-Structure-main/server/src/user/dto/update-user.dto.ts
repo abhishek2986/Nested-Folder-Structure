@@ -6,4 +6,5 @@ export class UpdateUserDto extends PartialType(CreateUserDto) {
   lastname: string;
   email: string;
   password: string;
+roleid: number;
 }

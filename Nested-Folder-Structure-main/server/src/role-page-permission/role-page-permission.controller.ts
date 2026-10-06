@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
 import { RolePagePermissionService } from './role-page-permission.service';
 import { CreateRolePagePermissionDto } from './dto/create-role-page-permission.dto';
 import { UpdateRolePagePermissionDto } from './dto/update-role-page-permission.dto';
@@ -22,7 +22,7 @@ export class RolePagePermissionController {
     return this.rolePagePermissionService.findOne(+id);
   }
 
-  @Patch(':id')
+  @Put(':id')
   update(@Param('id') id: string, @Body() updateRolePagePermissionDto: UpdateRolePagePermissionDto) {
     return this.rolePagePermissionService.update(+id, updateRolePagePermissionDto);
   }

@@ -11,8 +11,8 @@ export class RolePagePermissionService {
     @InjectRepository(RolePagePermission)
     private rolepagepermissionrepository: Repository<RolePagePermission>,
   ) {}
-  create(createRolePagePermissionDto: CreateRolePagePermissionDto) {
-    return 'This action adds a new rolePagePermission';
+ async create(createRolePagePermissionDto: CreateRolePagePermissionDto) {
+return this.rolepagepermissionrepository.save(createRolePagePermissionDto);
   }
 
   findAll() {
@@ -23,8 +23,9 @@ export class RolePagePermissionService {
     return this.rolepagepermissionrepository.find({ where: { rid: id } });
   }
 
-  update(id: number, updateRolePagePermissionDto: UpdateRolePagePermissionDto) {
-    return `This action updates a #${id} rolePagePermission`;
+  async update(id: number, updateRolePagePermissionDto: UpdateRolePagePermissionDto) {
+      await this.rolepagepermissionrepository.delete({rid:id});
+    return this.rolepagepermissionrepository.save(updateRolePagePermissionDto);
   }
 
   remove(id: number) {

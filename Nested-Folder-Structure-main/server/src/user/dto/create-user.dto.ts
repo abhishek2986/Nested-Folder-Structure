@@ -1,4 +1,4 @@
-import { IsEmail, IsString } from "class-validator";
+import { IsEmail, IsInt, IsString } from "class-validator";
 
 export class CreateUserDto {
   @IsString()
@@ -9,4 +9,6 @@ export class CreateUserDto {
   email: string;
   @IsString()
   password: string;
+  @IsInt()
+  roleid:number
 }

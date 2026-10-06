@@ -89,7 +89,7 @@ export const Userpage = () => {
   const handleDeletebtn = async (id: number) => {
     try {
       await axios.delete(`http://localhost:3000/user/${id}`);
-    handleusersdata();
+      handleusersdata();
     } catch (error) {
       console.log(error);
     }
@@ -244,8 +244,11 @@ export const Userpage = () => {
                   <td>
                     <span className="flex justify-center gap-2 btn_space">
                       <Dialog.Root>
-                        <Dialog.Trigger className="btn"  onClick={() => handleEditbtn(curr)}>
-                          Edit Users
+                        <Dialog.Trigger
+                          className="btn"
+                          onClick={() => handleEditbtn(curr)}
+                        >
+                          <img src="edit.svg" height="14px" width="20px" alt="Logo" />{" "}
                         </Dialog.Trigger>
                         <Dialog.Portal>
                           <Dialog.Backdrop />
@@ -354,9 +357,51 @@ export const Userpage = () => {
                           </Dialog.Positioner>
                         </Dialog.Portal>
                       </Dialog.Root>
-                      <button className="btn" onClick={() => handleDeletebtn(curr.id)}>
-                        Delete
-                      </button>
+                      <div className="flex justify-center">
+                        <Dialog.Root>
+                          <Dialog.Trigger>
+                            <img src="delete.svg" height="27px" alt="Logo" />
+                          </Dialog.Trigger>
+                          <Dialog.Portal>
+                            <Dialog.Backdrop />
+                            <Dialog.Positioner>
+                              <Dialog.Popup style={{ width: "26rem" }}>
+                                <Dialog.Header>
+                                  <Dialog.Title>
+                                    Are you sure to delete the User ?
+                                  </Dialog.Title>
+                                </Dialog.Header>
+                                <Dialog.Content>
+                                  <div className="flex flex-col gap-4">
+                                    <p className="text-surface-500 dark:text-surface-400 text-sm mt-0 mb-0">
+                                      This action cannot be undone. User will be
+                                      permanently removed.
+                                    </p>
+                                    <br />
+                                    <div className="flex justify-end gap-2 conf_del_btn_space">
+                                      <Dialog.Close
+                                        as={Button}
+                                        severity="secondary"
+                                      >
+                                        Cancel
+                                      </Dialog.Close>
+                                      <Dialog.Close
+                                        as={Button}
+                                        severity="danger"
+                                        onClick={() =>
+                                          handleDeletebtn(Number(curr.id))
+                                        }
+                                      >
+                                        Delete
+                                      </Dialog.Close>
+                                    </div>
+                                  </div>
+                                </Dialog.Content>
+                              </Dialog.Popup>
+                            </Dialog.Positioner>
+                          </Dialog.Portal>
+                        </Dialog.Root>
+                      </div>
                     </span>
                   </td>
                 </tr>
