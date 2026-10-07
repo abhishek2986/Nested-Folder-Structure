@@ -9,7 +9,7 @@ import "./App.css";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-export const Userpage = () => {
+ const Userpage = () => {
   const [Roledata, setRolesdata] = useState<any>([]);
   const [Roles, setRoles] = React.useState<string>("");
   const [adduser, setUser] = useState({
@@ -248,7 +248,7 @@ export const Userpage = () => {
                           className="btn"
                           onClick={() => handleEditbtn(curr)}
                         >
-                          <img src="edit.svg" height="14px" width="20px" alt="Logo" />{" "}
+                          <img src="edit.svg" height="14px" width="20px" alt="Logo" />
                         </Dialog.Trigger>
                         <Dialog.Portal>
                           <Dialog.Backdrop />

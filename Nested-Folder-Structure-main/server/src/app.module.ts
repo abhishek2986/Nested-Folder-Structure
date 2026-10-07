@@ -13,6 +13,7 @@ import { RolePagePermissionModule } from './role-page-permission/role-page-permi
 import { Page } from './page/entities/page.entity';
 import { Permission } from './permission/entities/permission.entity';
 import { RolePagePermission } from './role-page-permission/entities/role-page-permission.entity';
+import { AuthModule } from './auth/authmodule';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { RolePagePermission } from './role-page-permission/entities/role-page-pe
     PageModule,
     PermissionModule,
     RolePagePermissionModule,
+    AuthModule
   ],
   controllers: [],
   providers: [AppService],

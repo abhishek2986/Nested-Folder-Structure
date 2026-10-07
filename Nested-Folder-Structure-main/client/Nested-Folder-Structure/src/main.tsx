@@ -1,4 +1,3 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PrimeReactProvider } from '@primereact/core';
 import Aura from '@primeuix/themes/aura';

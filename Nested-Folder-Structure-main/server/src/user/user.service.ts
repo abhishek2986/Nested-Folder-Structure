@@ -30,6 +30,10 @@ export class UserService {
     return `This action returns a #${id} user`;
   }
 
+  findUserByEmail(email: string) {
+    return this.userRepository.findOne({ where: { email: email } , relations: { role: true }});
+  }
+
   async update(id: number, updateUserDto: UpdateUserDto) {
     if (updateUserDto.password) {
       updateUserDto.password = await bcrypt.hash(updateUserDto.password, 10);

@@ -1,5 +1,3 @@
-//create a dynamic rolepagepermissonpage
-
 import axios from "axios";
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -8,20 +6,13 @@ import { Dialog } from "@primereact/ui/dialog";
 import { InputText } from "@primereact/ui/inputtext";
 
 export const RolePagePermission = () => {
-  interface RolePagePermission {
-    rid: string;
-    pid: number;
-    pageid: number;
-  }
   const [pages, setPages] = useState<any>([]);
   const [permission, setPermission] = useState<any>([]);
   const [roles, setRoles] = useState([]);
   const [addrole, setAddrole] = useState("");
   const [roleid, setRoleid] = useState("");
 
-  const [rolepagepermission, setRolePagePermission] = useState<
-    RolePagePermission[]
-  >([]);
+  const [rolepagepermission, setRolePagePermission] = useState<any>([]);
   const fetchPagesAndPermission = async () => {
     try {
       const pageres = await axios.get("http://localhost:3000/page");

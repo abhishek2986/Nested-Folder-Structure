@@ -4,6 +4,7 @@ import { UpdateRolePagePermissionDto } from './dto/update-role-page-permission.d
 import { RolePagePermission } from './entities/role-page-permission.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Page } from '../page/entities/page.entity';
 
 @Injectable()
 export class RolePagePermissionService {
@@ -20,8 +21,9 @@ return this.rolepagepermissionrepository.save(createRolePagePermissionDto);
   }
 
   findOne(id: number) {
-    return this.rolepagepermissionrepository.find({ where: { rid: id } });
-  }
+    return this.rolepagepermissionrepository.find({ relations: {permission:true,page:true}, where: { rid: id }
+ }); 
+  }  
 
   async update(id: number, updateRolePagePermissionDto: UpdateRolePagePermissionDto) {
       await this.rolepagepermissionrepository.delete({rid:id});
