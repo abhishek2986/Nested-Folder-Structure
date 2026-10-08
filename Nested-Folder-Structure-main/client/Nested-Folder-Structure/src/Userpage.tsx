@@ -8,8 +8,9 @@ import { Select, type SelectValueChangeEvent } from "@primereact/ui/select";
 import "./App.css";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Can } from "@casl/react";
 
- const Userpage = () => {
+const Userpage = () => {
   const [Roledata, setRolesdata] = useState<any>([]);
   const [Roles, setRoles] = React.useState<string>("");
   const [adduser, setUser] = useState({
@@ -113,102 +114,104 @@ import axios from "axios";
   return (
     <>
       <div className="flex justify-center">
-        <Dialog.Root>
-          <Dialog.Trigger as={Button} className="add_users_btn">
-            Add Users
-          </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Backdrop />
-            <Dialog.Positioner>
-              <Dialog.Popup style={{ width: "24rem" }}>
-                <Dialog.Header>
-                  <Dialog.Title>Add Users</Dialog.Title>
-                </Dialog.Header>
-                <Dialog.Content>
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="firstname">Enter the First Name</Label>
-                      <InputText
-                        style={{ width: 300 }}
-                        id="firstname"
-                        data-autofocus
-                        pt-root-onChange={handleInputchange}
-                      />
+        <Can I="Create" a="User">
+          <Dialog.Root>
+            <Dialog.Trigger as={Button} className="add_users_btn">
+              Add Users
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop />
+              <Dialog.Positioner>
+                <Dialog.Popup style={{ width: "24rem" }}>
+                  <Dialog.Header>
+                    <Dialog.Title>Add Users</Dialog.Title>
+                  </Dialog.Header>
+                  <Dialog.Content>
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-col gap-1.5">
+                        <Label htmlFor="firstname">Enter the First Name</Label>
+                        <InputText
+                          style={{ width: 300 }}
+                          id="firstname"
+                          data-autofocus
+                          pt-root-onChange={handleInputchange}
+                        />
+                      </div>
+                      <br />
+                      <div className="flex flex-col gap-1.5">
+                        <Label htmlFor="lastname">Enter the Last Name</Label>
+                        <InputText
+                          style={{ width: 300 }}
+                          id="lastname"
+                          data-autofocus
+                          pt-root-onChange={handleInputchange}
+                        />
+                      </div>
+                      <br />
+                      <div className="flex flex-col gap-1.5">
+                        <Label htmlFor="email">Enter the Email</Label>
+                        <InputText
+                          style={{ width: 300 }}
+                          id="email"
+                          pt-root-onChange={handleInputchange}
+                        />
+                      </div>
+                      <br />
+                      <div className="flex flex-col gap-1.5">
+                        <Label htmlFor="password">Enter the Password</Label>
+                        <InputText
+                          style={{ width: 300 }}
+                          id="password"
+                          pt-root-onChange={handleInputchange}
+                        />
+                      </div>
+                      <br />
+                      <div className="flex justify-center">
+                        <Select.Root
+                          value={Roles}
+                          onValueChange={(e: SelectValueChangeEvent) =>
+                            setRoles(e.value as string)
+                          }
+                          options={Roledata}
+                          optionLabel="label"
+                          optionValue="value"
+                          className="w-full md:w-56"
+                        >
+                          <Select.Trigger>
+                            <Select.Value placeholder="Select a Role" />
+                            <Select.Indicator>
+                              <ChevronDown />
+                            </Select.Indicator>
+                          </Select.Trigger>
+                          <Select.Portal>
+                            <Select.Positioner>
+                              <Select.Popup>
+                                <Select.List />
+                              </Select.Popup>
+                            </Select.Positioner>
+                          </Select.Portal>
+                        </Select.Root>
+                      </div>
                     </div>
-                    <br />
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="lastname">Enter the Last Name</Label>
-                      <InputText
-                        style={{ width: 300 }}
-                        id="lastname"
-                        data-autofocus
-                        pt-root-onChange={handleInputchange}
-                      />
-                    </div>
-                    <br />
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="email">Enter the Email</Label>
-                      <InputText
-                        style={{ width: 300 }}
-                        id="email"
-                        pt-root-onChange={handleInputchange}
-                      />
-                    </div>
-                    <br />
-                    <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="password">Enter the Password</Label>
-                      <InputText
-                        style={{ width: 300 }}
-                        id="password"
-                        pt-root-onChange={handleInputchange}
-                      />
-                    </div>
-                    <br />
-                    <div className="flex justify-center">
-                      <Select.Root
-                        value={Roles}
-                        onValueChange={(e: SelectValueChangeEvent) =>
-                          setRoles(e.value as string)
-                        }
-                        options={Roledata}
-                        optionLabel="label"
-                        optionValue="value"
-                        className="w-full md:w-56"
-                      >
-                        <Select.Trigger>
-                          <Select.Value placeholder="Select a Role" />
-                          <Select.Indicator>
-                            <ChevronDown />
-                          </Select.Indicator>
-                        </Select.Trigger>
-                        <Select.Portal>
-                          <Select.Positioner>
-                            <Select.Popup>
-                              <Select.List />
-                            </Select.Popup>
-                          </Select.Positioner>
-                        </Select.Portal>
-                      </Select.Root>
-                    </div>
-                  </div>
-                </Dialog.Content>
-                <Dialog.Footer>
-                  <Dialog.Close
-                    as={Button}
-                    severity="secondary"
-                    variant="outlined"
-                    pt-root-onClick={handledropbtn}
-                  >
-                    Cancel
-                  </Dialog.Close>
-                  <Dialog.Close as={Button} onClick={handleaddusers}>
-                    Save
-                  </Dialog.Close>
-                </Dialog.Footer>
-              </Dialog.Popup>
-            </Dialog.Positioner>
-          </Dialog.Portal>
-        </Dialog.Root>
+                  </Dialog.Content>
+                  <Dialog.Footer>
+                    <Dialog.Close
+                      as={Button}
+                      severity="secondary"
+                      variant="outlined"
+                      pt-root-onClick={handledropbtn}
+                    >
+                      Cancel
+                    </Dialog.Close>
+                    <Dialog.Close as={Button} onClick={handleaddusers}>
+                      Save
+                    </Dialog.Close>
+                  </Dialog.Footer>
+                </Dialog.Popup>
+              </Dialog.Positioner>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </Can>
       </div>
       <br />
       <br />
@@ -236,172 +239,189 @@ import axios from "axios";
             <tbody>
               {userdata.map((curr: any) => (
                 <tr key={curr.id}>
-                  <td>{curr.firstname}</td>
-                  <td>{curr.lastname}</td>
-                  <td>{curr.email}</td>
-                  <td>{curr.password}</td>
-                  <td>{getRolename(curr.roleid)}</td>
+                  <td className="userpagetext">{curr.firstname}</td>
+                  <td className="userpagetext">{curr.lastname}</td>
+                  <td className="userpagetext">{curr.email}</td>
+                  <td className="userpagetext">{curr.password}</td>
+                  <td className="userpagetext">{getRolename(curr.roleid)}</td>
                   <td>
                     <span className="flex justify-center gap-2 btn_space">
-                      <Dialog.Root>
-                        <Dialog.Trigger
-                          className="btn"
-                          onClick={() => handleEditbtn(curr)}
-                        >
-                          <img src="edit.svg" height="14px" width="20px" alt="Logo" />
-                        </Dialog.Trigger>
-                        <Dialog.Portal>
-                          <Dialog.Backdrop />
-                          <Dialog.Positioner>
-                            <Dialog.Popup style={{ width: "24rem" }}>
-                              <Dialog.Header>
-                                <Dialog.Title>Add Users</Dialog.Title>
-                              </Dialog.Header>
-                              <Dialog.Content>
-                                <div className="flex flex-col gap-4">
-                                  <div className="flex flex-col gap-1.5">
-                                    <Label htmlFor="firstname">
-                                      Enter the First Name
-                                    </Label>
-                                    <InputText
-                                      style={{ width: 300 }}
-                                      id="firstname"
-                                      data-autofocus
-                                      pt-root-onChange={handle_editInputchange}
-                                      defaultValue={curr.firstname}
-                                    />
-                                  </div>
-                                  <br />
-                                  <div className="flex flex-col gap-1.5">
-                                    <Label htmlFor="lastname">
-                                      Enter the Last Name
-                                    </Label>
-                                    <InputText
-                                      style={{ width: 300 }}
-                                      id="lastname"
-                                      data-autofocus
-                                      pt-root-onChange={handle_editInputchange}
-                                      defaultValue={curr.lastname}
-                                    />
-                                  </div>
-                                  <br />
-                                  <div className="flex flex-col gap-1.5">
-                                    <Label htmlFor="email">
-                                      Enter the Email
-                                    </Label>
-                                    <InputText
-                                      style={{ width: 300 }}
-                                      id="email"
-                                      pt-root-onChange={handle_editInputchange}
-                                      defaultValue={curr.email}
-                                    />
-                                  </div>
-                                  <br />
-                                  <div className="flex flex-col gap-1.5">
-                                    <Label htmlFor="password">
-                                      Enter the Password
-                                    </Label>
-                                    <InputText
-                                      style={{ width: 300 }}
-                                      id="password"
-                                      pt-root-onChange={handle_editInputchange}
-                                      defaultValue={curr.password}
-                                    />
-                                  </div>
-                                  <br />
-                                  <div className="flex justify-center">
-                                    <Select.Root
-                                      value={Roles}
-                                      onValueChange={(
-                                        e: SelectValueChangeEvent,
-                                      ) => setRoles(e.value as string)}
-                                      options={Roledata}
-                                      optionLabel="label"
-                                      optionValue="value"
-                                      className="w-full md:w-56"
-                                    >
-                                      <Select.Trigger>
-                                        <Select.Value placeholder="Select a Role" />
-                                        <Select.Indicator>
-                                          <ChevronDown />
-                                        </Select.Indicator>
-                                      </Select.Trigger>
-                                      <Select.Portal>
-                                        <Select.Positioner>
-                                          <Select.Popup>
-                                            <Select.List />
-                                          </Select.Popup>
-                                        </Select.Positioner>
-                                      </Select.Portal>
-                                    </Select.Root>
-                                  </div>
-                                </div>
-                              </Dialog.Content>
-                              <Dialog.Footer>
-                                <Dialog.Close
-                                  as={Button}
-                                  severity="secondary"
-                                  variant="outlined"
-                                  pt-root-onClick={handledropbtn}
-                                >
-                                  Cancel
-                                </Dialog.Close>
-                                <Dialog.Close
-                                  as={Button}
-                                  onClick={handleeditusers}
-                                >
-                                  Save
-                                </Dialog.Close>
-                              </Dialog.Footer>
-                            </Dialog.Popup>
-                          </Dialog.Positioner>
-                        </Dialog.Portal>
-                      </Dialog.Root>
-                      <div className="flex justify-center">
+                      <Can I="Update" a="User">
                         <Dialog.Root>
-                          <Dialog.Trigger>
-                            <img src="delete.svg" height="27px" alt="Logo" />
+                          <Dialog.Trigger
+                            className="btn"
+                            onClick={() => handleEditbtn(curr)}
+                          >
+                            <img
+                              src="edit.svg"
+                              height="14px"
+                              width="20px"
+                              alt="Logo"
+                            />
                           </Dialog.Trigger>
                           <Dialog.Portal>
                             <Dialog.Backdrop />
                             <Dialog.Positioner>
-                              <Dialog.Popup style={{ width: "26rem" }}>
+                              <Dialog.Popup style={{ width: "24rem" }}>
                                 <Dialog.Header>
-                                  <Dialog.Title>
-                                    Are you sure to delete the User ?
-                                  </Dialog.Title>
+                                  <Dialog.Title>Add Users</Dialog.Title>
                                 </Dialog.Header>
                                 <Dialog.Content>
                                   <div className="flex flex-col gap-4">
-                                    <p className="text-surface-500 dark:text-surface-400 text-sm mt-0 mb-0">
-                                      This action cannot be undone. User will be
-                                      permanently removed.
-                                    </p>
-                                    <br />
-                                    <div className="flex justify-end gap-2 conf_del_btn_space">
-                                      <Dialog.Close
-                                        as={Button}
-                                        severity="secondary"
-                                      >
-                                        Cancel
-                                      </Dialog.Close>
-                                      <Dialog.Close
-                                        as={Button}
-                                        severity="danger"
-                                        onClick={() =>
-                                          handleDeletebtn(Number(curr.id))
+                                    <div className="flex flex-col gap-1.5">
+                                      <Label htmlFor="firstname">
+                                        Enter the First Name
+                                      </Label>
+                                      <InputText
+                                        style={{ width: 300 }}
+                                        id="firstname"
+                                        data-autofocus
+                                        pt-root-onChange={
+                                          handle_editInputchange
                                         }
+                                        defaultValue={curr.firstname}
+                                      />
+                                    </div>
+                                    <br />
+                                    <div className="flex flex-col gap-1.5">
+                                      <Label htmlFor="lastname">
+                                        Enter the Last Name
+                                      </Label>
+                                      <InputText
+                                        style={{ width: 300 }}
+                                        id="lastname"
+                                        data-autofocus
+                                        pt-root-onChange={
+                                          handle_editInputchange
+                                        }
+                                        defaultValue={curr.lastname}
+                                      />
+                                    </div>
+                                    <br />
+                                    <div className="flex flex-col gap-1.5">
+                                      <Label htmlFor="email">
+                                        Enter the Email
+                                      </Label>
+                                      <InputText
+                                        style={{ width: 300 }}
+                                        id="email"
+                                        pt-root-onChange={
+                                          handle_editInputchange
+                                        }
+                                        defaultValue={curr.email}
+                                      />
+                                    </div>
+                                    <br />
+                                    <div className="flex flex-col gap-1.5">
+                                      <Label htmlFor="password">
+                                        Enter the Password
+                                      </Label>
+                                      <InputText
+                                        style={{ width: 300 }}
+                                        id="password"
+                                        pt-root-onChange={
+                                          handle_editInputchange
+                                        }
+                                        defaultValue={curr.password}
+                                      />
+                                    </div>
+                                    <br />
+                                    <div className="flex justify-center">
+                                      <Select.Root
+                                        value={Roles}
+                                        onValueChange={(
+                                          e: SelectValueChangeEvent,
+                                        ) => setRoles(e.value as string)}
+                                        options={Roledata}
+                                        optionLabel="label"
+                                        optionValue="value"
+                                        className="w-full md:w-56"
                                       >
-                                        Delete
-                                      </Dialog.Close>
+                                        <Select.Trigger>
+                                          <Select.Value placeholder="Select a Role" />
+                                          <Select.Indicator>
+                                            <ChevronDown />
+                                          </Select.Indicator>
+                                        </Select.Trigger>
+                                        <Select.Portal>
+                                          <Select.Positioner>
+                                            <Select.Popup>
+                                              <Select.List />
+                                            </Select.Popup>
+                                          </Select.Positioner>
+                                        </Select.Portal>
+                                      </Select.Root>
                                     </div>
                                   </div>
                                 </Dialog.Content>
+                                <Dialog.Footer>
+                                  <Dialog.Close
+                                    as={Button}
+                                    severity="secondary"
+                                    variant="outlined"
+                                    pt-root-onClick={handledropbtn}
+                                  >
+                                    Cancel
+                                  </Dialog.Close>
+                                  <Dialog.Close
+                                    as={Button}
+                                    onClick={handleeditusers}
+                                  >
+                                    Save
+                                  </Dialog.Close>
+                                </Dialog.Footer>
                               </Dialog.Popup>
                             </Dialog.Positioner>
                           </Dialog.Portal>
                         </Dialog.Root>
-                      </div>
+                      </Can>
+                      <Can I="Delete" a="User">
+                        <div className="flex justify-center">
+                          <Dialog.Root>
+                            <Dialog.Trigger>
+                              <img src="delete.svg" height="27px" alt="Logo" />
+                            </Dialog.Trigger>
+                            <Dialog.Portal>
+                              <Dialog.Backdrop />
+                              <Dialog.Positioner>
+                                <Dialog.Popup style={{ width: "26rem" }}>
+                                  <Dialog.Header>
+                                    <Dialog.Title>
+                                      Are you sure to delete the User ?
+                                    </Dialog.Title>
+                                  </Dialog.Header>
+                                  <Dialog.Content>
+                                    <div className="flex flex-col gap-4">
+                                      <p className="text-surface-500 dark:text-surface-400 text-sm mt-0 mb-0">
+                                        This action cannot be undone. User will
+                                        be permanently removed.
+                                      </p>
+                                      <br />
+                                      <div className="flex justify-end gap-2 conf_del_btn_space">
+                                        <Dialog.Close
+                                          as={Button}
+                                          severity="secondary"
+                                        >
+                                          Cancel
+                                        </Dialog.Close>
+                                        <Dialog.Close
+                                          as={Button}
+                                          severity="danger"
+                                          onClick={() =>
+                                            handleDeletebtn(Number(curr.id))
+                                          }
+                                        >
+                                          Delete
+                                        </Dialog.Close>
+                                      </div>
+                                    </div>
+                                  </Dialog.Content>
+                                </Dialog.Popup>
+                              </Dialog.Positioner>
+                            </Dialog.Portal>
+                          </Dialog.Root>
+                        </div>
+                      </Can>
                     </span>
                   </td>
                 </tr>

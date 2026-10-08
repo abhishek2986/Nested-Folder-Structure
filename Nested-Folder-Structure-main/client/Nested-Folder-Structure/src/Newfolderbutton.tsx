@@ -1,4 +1,5 @@
 "use client";
+import { Can } from "@casl/react";
 import { Times } from "@primeicons/react/times";
 import { Button } from "@primereact/ui/button";
 import { Dialog } from "@primereact/ui/dialog";
@@ -29,57 +30,59 @@ export default function ModalDemo({ handleReload }: any) {
     setTitle("");
   };
   return (
-    <div className="addfoldercontainer">
-      <div className="flex justify-center">
-        <Dialog.Root modal dismissable>
-          <Dialog.Trigger as={Button}>Add Main Folder </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Backdrop />
-            <Dialog.Positioner>
-              <Dialog.Popup style={{ width: "25rem" }}>
-                <Dialog.Header>
-                  <Dialog.Title>Add Folder</Dialog.Title>
-                  <Dialog.HeaderActions>
-                    <Dialog.Close
-                      as={Button}
-                      iconOnly
-                      variant="text"
-                      rounded
-                      severity="secondary"
-                    >
-                      <Times />
-                    </Dialog.Close>
-                  </Dialog.HeaderActions>
-                </Dialog.Header>
-                <Dialog.Content>
-                  <div className="flex flex-col gap-6">
-                    <div className="flex flex-col gap-1">
-                      <InputText
-                        id="Addfolder"
-                        onChange={(e: any) => handleInputdata(e)}
-                        value={title}
-                      />
-                    </div>
-                    <br />
-                    <div className="flex justify-end gap-2 add_mainfolder_btn_space">
+    <Can I="Create" a="Folder">
+      <div className="addfoldercontainer">
+        <div className="flex justify-center">
+          <Dialog.Root modal dismissable>
+            <Dialog.Trigger as={Button}>Add Main Folder </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Backdrop />
+              <Dialog.Positioner>
+                <Dialog.Popup style={{ width: "25rem" }}>
+                  <Dialog.Header>
+                    <Dialog.Title>Add Folder</Dialog.Title>
+                    <Dialog.HeaderActions>
                       <Dialog.Close
                         as={Button}
+                        iconOnly
+                        variant="text"
+                        rounded
                         severity="secondary"
-                        onClick={addmainfoldercancel}
                       >
-                        Cancel
+                        <Times />
                       </Dialog.Close>
-                      <Dialog.Close as={Button} onClick={handleAddfolder}>
-                        Save
-                      </Dialog.Close>
+                    </Dialog.HeaderActions>
+                  </Dialog.Header>
+                  <Dialog.Content>
+                    <div className="flex flex-col gap-6">
+                      <div className="flex flex-col gap-1">
+                        <InputText
+                          id="Addfolder"
+                          onChange={(e: any) => handleInputdata(e)}
+                          value={title}
+                        />
+                      </div>
+                      <br />
+                      <div className="flex justify-end gap-2 add_mainfolder_btn_space">
+                        <Dialog.Close
+                          as={Button}
+                          severity="secondary"
+                          onClick={addmainfoldercancel}
+                        >
+                          Cancel
+                        </Dialog.Close>
+                        <Dialog.Close as={Button} onClick={handleAddfolder}>
+                          Save
+                        </Dialog.Close>
+                      </div>
                     </div>
-                  </div>
-                </Dialog.Content>
-              </Dialog.Popup>
-            </Dialog.Positioner>
-          </Dialog.Portal>
-        </Dialog.Root>
+                  </Dialog.Content>
+                </Dialog.Popup>
+              </Dialog.Positioner>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
       </div>
-    </div>
+    </Can>
   );
 }

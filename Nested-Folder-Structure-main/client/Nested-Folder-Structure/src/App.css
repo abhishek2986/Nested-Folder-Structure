@@ -121,6 +121,13 @@ td {
   padding: 12px;
 }
 
+td {
+  color: black;
+}
+th {
+  color: black;
+  font-weight: bold;
+}
 .btn_space {
   display: flex;
   flex-direction: row;
@@ -137,24 +144,27 @@ td {
   text-decoration: none;
 }
 
-.rolepagepermission_btn{
-   display: flex;
+.rolepagepermission_btn {
+  display: flex;
   flex-direction: row;
   gap: 10px;
 }
 
-.role_p_p_table{
+.role_p_p_table {
   display: flex;
-justify-content: center;
-margin-top: 5%
+  justify-content: center;
+  margin-top: 5%;
 }
 
-.btn{
-    padding: 6px;
+.btn {
+  padding: 6px;
 }
 
-input[type=checkbox] {
-    margin: 4px 0 0;
-    width: 20px;
-    height: 20px;
+input[type="checkbox"] {
+  margin: 4px 0 0;
+  width: 20px;
+  height: 20px;
+}
+.usertext {
+  color: black;
 }

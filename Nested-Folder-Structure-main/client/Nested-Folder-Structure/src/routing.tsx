@@ -19,7 +19,7 @@ const routes = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <ResponsiveDemo/>,
+        element: <ResponsiveDemo />,
       },
       {
         path: "/user",
