@@ -31,7 +31,7 @@ export class UserService {
   }
 
   findUserByEmail(email: string) {
-    return this.userRepository.findOne({ where: { email: email } , relations: { role: true }});
+    return this.userRepository.findOne({ where: { email: email } });
   }
 
   async update(id: number, updateUserDto: UpdateUserDto) {

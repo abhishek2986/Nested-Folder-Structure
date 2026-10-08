@@ -56,18 +56,6 @@ export default function DragDropSingleDemo({ reload }: any) {
     }
   };
   React.useEffect(() => {
-    const fetchdata = async () => {
-      try {
-        const response = await axios.get("http://localhost:3000/folder");
-        if (response.data) {
-          const treedata = createtree(response.data);
-          setNodes(treedata);
-        }
-        // console.log(response.data)
-      } catch (error) {
-        console.log(error);
-      }
-    };
     fetchdata();
   }, [reload]);
 
@@ -90,7 +78,11 @@ export default function DragDropSingleDemo({ reload }: any) {
       setSubfolderInput("");
       fetchdata();
     } catch (error) {
-      console.log("Error adding folder:", error);
+      if(axios.isAxiosError(error)){
+        if(error.response?.status===400){
+          alert(error.response.data.message);
+        }
+      }
     }
   };
 

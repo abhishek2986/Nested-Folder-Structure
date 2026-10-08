@@ -22,7 +22,7 @@ import { AuthModule } from './auth/authmodule';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'Ab298605',
+      password: 'Ap298605@05',
       database: 'FolderManagement',
       entities: [Folder, User, Role, Page, Permission, RolePagePermission],
       synchronize: true,

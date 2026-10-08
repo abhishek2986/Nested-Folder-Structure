@@ -12,16 +12,20 @@ export default function ModalDemo({ handleReload }: any) {
   const handleInputdata = (e: any) => {
     setTitle(e.target.value);
   };
-  const handleAddfolder = () => {
+  const handleAddfolder = async() => {
     console.log(title);
     if (title.trim() === "") {
       return;
     }
     try {
-      axios.post("http://localhost:3000/folder", { title: title });
+      await axios.post("http://localhost:3000/folder", { title: title });
       setTitle("");
     } catch (error) {
-      console.log(error);
+      if(axios.isAxiosError(error)){
+        if(error.response?.status===400){
+          alert(error.response.data.message);
+        }
+      }
     }
     handleReload();
   };

@@ -4,6 +4,7 @@ import "./App.css";
 import { Button } from "@primereact/ui/button";
 import { Dialog } from "@primereact/ui/dialog";
 import { InputText } from "@primereact/ui/inputtext";
+import { Can } from "@casl/react";
 
 export const RolePagePermission = () => {
   const [pages, setPages] = useState<any>([]);
@@ -138,7 +139,9 @@ export const RolePagePermission = () => {
 
   return (
     <>
+    
       <div className="flex justify-center">
+                <Can I="Create" a="Role">
         <Dialog.Root>
           <Dialog.Trigger as={Button} className="add_users_btn">
             Add Role
@@ -180,6 +183,7 @@ export const RolePagePermission = () => {
             </Dialog.Positioner>
           </Dialog.Portal>
         </Dialog.Root>
+        </Can>
       </div>
 
       <div className="role_p_p_table">
@@ -204,6 +208,7 @@ export const RolePagePermission = () => {
                 <td>{role.role_Name}</td>
                 <td className="rolepagepermission_btn">
                     <div className="flex justify-center">
+                              <Can I="Delete" a="Role">
                                           <Dialog.Root>
                                             <Dialog.Trigger>
                                               <img src="delete.svg" height="27px" width="25px" alt="Logo" />
@@ -247,8 +252,10 @@ export const RolePagePermission = () => {
                                               </Dialog.Positioner>
                                             </Dialog.Portal>
                                           </Dialog.Root>
+                                          </Can>
                                         </div>
-
+                                       
+<Can I="Update" a="Role">
                   <Dialog.Root>
                     <Dialog.Trigger
                       className="rolepagepermission_btn  btn"
@@ -325,6 +332,7 @@ export const RolePagePermission = () => {
                       </Dialog.Positioner>
                     </Dialog.Portal>
                   </Dialog.Root>
+                  </Can>
                 </td>
               </tr>
             ))}
